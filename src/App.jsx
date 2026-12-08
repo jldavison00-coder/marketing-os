@@ -624,7 +624,7 @@ function PostDetailModal({ post, products, onEdit, onClose }) {
         )}
         <div className="pl-modal-actions" style={{ justifyContent: "space-between", marginTop: 20 }}>
           <button className="pl-btn-ghost" onClick={onClose}>Close</button>
-          <button className="pl-btn-primary" onClick={onEdit}>Edit post</button>
+          {onEdit && <button className="pl-btn-primary" onClick={onEdit}>Edit post</button>}
         </div>
       </div>
     </div>
@@ -657,7 +657,7 @@ function KeyDateDetailModal({ event, onEdit, onClose, isGenerated }) {
         )}
         <div className="pl-modal-actions" style={{ justifyContent: "space-between", marginTop: 20 }}>
           <button className="pl-btn-ghost" onClick={onClose}>Close</button>
-          {!isGenerated && <button className="pl-btn-primary" onClick={onEdit}>Edit date</button>}
+          {!isGenerated && onEdit && <button className="pl-btn-primary" onClick={onEdit}>Edit date</button>}
           {isGenerated && <button className="pl-btn-primary" onClick={onEdit}>Manage employees</button>}
         </div>
       </div>
@@ -1520,69 +1520,116 @@ export default function App() {
   const [campaignView, setCampaignView] = useState("list"); // list | timeline
   const [timelineSupplier, setTimelineSupplier] = useState("all");
   const [timelineYear, setTimelineYear] = useState(new Date().getFullYear());
-  const [showCampaignForm, setShowCampaignForm] = useState(false);
-  const [editingCampaign, setEditingCampaign] = useState(null);
+  const [_showCampaignForm, _setShowCampaignForm] = useState(false);
+  const [_editingCampaign, _setEditingCampaign] = useState(null);
 
   const [keyDates, setKeyDates] = useState([]);
   const [kdView, setKdView] = useState("month"); // month | list
   const [kdCatFilter, setKdCatFilter] = useState("all");
   const [kdMonth, setKdMonth] = useState(new Date().getMonth());
   const [kdYear, setKdYear] = useState(new Date().getFullYear());
-  const [showKdForm, setShowKdForm] = useState(false);
-  const [editingKd, setEditingKd] = useState(null);
+  const [_showKdForm, _setShowKdForm] = useState(false);
+  const [_editingKd, _setEditingKd] = useState(null);
 
   const [employees, setEmployees] = useState([]);
-  const [showEmployeeManager, setShowEmployeeManager] = useState(false);
-  const [showEmployeeForm, setShowEmployeeForm] = useState(false);
-  const [editingEmployee, setEditingEmployee] = useState(null);
+  const [_showEmployeeManager, _setShowEmployeeManager] = useState(false);
+  const [_showEmployeeForm, _setShowEmployeeForm] = useState(false);
+  const [_editingEmployee, _setEditingEmployee] = useState(null);
 
   const [posts, setPosts] = useState([]);
   const [postView, setPostView] = useState("calendar"); // calendar | spreadsheet
   const [postStatusTab, setPostStatusTab] = useState("draft");
   const [postMonth, setPostMonth] = useState(new Date().getMonth());
   const [postYear, setPostYear] = useState(new Date().getFullYear());
-  const [showPostForm, setShowPostForm] = useState(false);
-  const [editingPost, setEditingPost] = useState(null);
+  const [_showPostForm, _setShowPostForm] = useState(false);
+  const [_editingPost, _setEditingPost] = useState(null);
   const [detailPost, setDetailPost] = useState(null);
   const [detailKd, setDetailKd] = useState(null);
 
   const [postTargets, setPostTargets] = useState({});
   const [todoOpen, setTodoOpen] = useState(true);
-  const [showTargetsForm, setShowTargetsForm] = useState(false);
+  const [_showTargetsForm, _setShowTargetsForm] = useState(false);
 
   const [dsdLinks, setDsdLinks] = useState([]);
   const [dsdYear, setDsdYear] = useState(new Date().getFullYear());
-  const [showDsdForm, setShowDsdForm] = useState(false);
-  const [editingDsd, setEditingDsd] = useState(null);
+  const [_showDsdForm, _setShowDsdForm] = useState(false);
+  const [_editingDsd, _setEditingDsd] = useState(null);
 
   const [projects, setProjects] = useState([]);
   const [projStatusFilter, setProjStatusFilter] = useState("all");
-  const [showProjForm, setShowProjForm] = useState(false);
-  const [editingProj, setEditingProj] = useState(null);
+  const [_showProjForm, _setShowProjForm] = useState(false);
+  const [_editingProj, _setEditingProj] = useState(null);
 
   const [supplierRels, setSupplierRels] = useState({});
-  const [showRelForm, setShowRelForm] = useState(false);
-  const [showInteractionForm, setShowInteractionForm] = useState(false);
+  const [_showRelForm, _setShowRelForm] = useState(false);
+  const [_showInteractionForm, _setShowInteractionForm] = useState(false);
 
   const [assets, setAssets] = useState([]);
   const [assetTypeFilter, setAssetTypeFilter] = useState("all");
   const [assetSupplierFilter, setAssetSupplierFilter] = useState("all");
   const [assetSearch, setAssetSearch] = useState("");
-  const [showAssetForm, setShowAssetForm] = useState(false);
-  const [editingAsset, setEditingAsset] = useState(null);
+  const [_showAssetForm, _setShowAssetForm] = useState(false);
+  const [_editingAsset, _setEditingAsset] = useState(null);
 
   const [csvPreview, setCsvPreview] = useState(null); // { added, updated, unchanged, missing }
   const [showCsvPreview, setShowCsvPreview] = useState(false);
 
   const [analyticsData, setAnalyticsData] = useState([]);
   const [analyticsPlatformFilter, setAnalyticsPlatformFilter] = useState("all");
-  const [showAnalyticsForm, setShowAnalyticsForm] = useState(false);
-  const [editingAnalytics, setEditingAnalytics] = useState(null);
+  const [_showAnalyticsForm, _setShowAnalyticsForm] = useState(false);
+  const [_editingAnalytics, _setEditingAnalytics] = useState(null);
 
   const [budgets, setBudgets] = useState([]);
-  const [showBudgetForm, setShowBudgetForm] = useState(false);
-  const [editingBudget, setEditingBudget] = useState(null);
-  const [showSpendForm, setShowSpendForm] = useState(false);
+  const [_showBudgetForm, _setShowBudgetForm] = useState(false);
+  const [_editingBudget, _setEditingBudget] = useState(null);
+  const [_showSpendForm, _setShowSpendForm] = useState(false);
+  const showCampaignForm = !viewMode && _showCampaignForm;
+  const setShowCampaignForm = (v) => { if (!viewMode) _setShowCampaignForm(v); };
+  const editingCampaign = !viewMode && _editingCampaign;
+  const setEditingCampaign = (v) => { if (!viewMode) _setEditingCampaign(v); };
+  const showKdForm = !viewMode && _showKdForm;
+  const setShowKdForm = (v) => { if (!viewMode) _setShowKdForm(v); };
+  const editingKd = !viewMode && _editingKd;
+  const setEditingKd = (v) => { if (!viewMode) _setEditingKd(v); };
+  const showEmployeeManager = !viewMode && _showEmployeeManager;
+  const setShowEmployeeManager = (v) => { if (!viewMode) _setShowEmployeeManager(v); };
+  const showEmployeeForm = !viewMode && _showEmployeeForm;
+  const setShowEmployeeForm = (v) => { if (!viewMode) _setShowEmployeeForm(v); };
+  const editingEmployee = !viewMode && _editingEmployee;
+  const setEditingEmployee = (v) => { if (!viewMode) _setEditingEmployee(v); };
+  const showPostForm = !viewMode && _showPostForm;
+  const setShowPostForm = (v) => { if (!viewMode) _setShowPostForm(v); };
+  const editingPost = !viewMode && _editingPost;
+  const setEditingPost = (v) => { if (!viewMode) _setEditingPost(v); };
+  const showTargetsForm = !viewMode && _showTargetsForm;
+  const setShowTargetsForm = (v) => { if (!viewMode) _setShowTargetsForm(v); };
+  const showDsdForm = !viewMode && _showDsdForm;
+  const setShowDsdForm = (v) => { if (!viewMode) _setShowDsdForm(v); };
+  const editingDsd = !viewMode && _editingDsd;
+  const setEditingDsd = (v) => { if (!viewMode) _setEditingDsd(v); };
+  const showProjForm = !viewMode && _showProjForm;
+  const setShowProjForm = (v) => { if (!viewMode) _setShowProjForm(v); };
+  const editingProj = !viewMode && _editingProj;
+  const setEditingProj = (v) => { if (!viewMode) _setEditingProj(v); };
+  const showRelForm = !viewMode && _showRelForm;
+  const setShowRelForm = (v) => { if (!viewMode) _setShowRelForm(v); };
+  const showInteractionForm = !viewMode && _showInteractionForm;
+  const setShowInteractionForm = (v) => { if (!viewMode) _setShowInteractionForm(v); };
+  const showAssetForm = !viewMode && _showAssetForm;
+  const setShowAssetForm = (v) => { if (!viewMode) _setShowAssetForm(v); };
+  const editingAsset = !viewMode && _editingAsset;
+  const setEditingAsset = (v) => { if (!viewMode) _setEditingAsset(v); };
+  const showAnalyticsForm = !viewMode && _showAnalyticsForm;
+  const setShowAnalyticsForm = (v) => { if (!viewMode) _setShowAnalyticsForm(v); };
+  const editingAnalytics = !viewMode && _editingAnalytics;
+  const setEditingAnalytics = (v) => { if (!viewMode) _setEditingAnalytics(v); };
+  const showBudgetForm = !viewMode && _showBudgetForm;
+  const setShowBudgetForm = (v) => { if (!viewMode) _setShowBudgetForm(v); };
+  const editingBudget = !viewMode && _editingBudget;
+  const setEditingBudget = (v) => { if (!viewMode) _setEditingBudget(v); };
+  const showSpendForm = !viewMode && _showSpendForm;
+  const setShowSpendForm = (v) => { if (!viewMode) _setShowSpendForm(v); };
+  useEffect(() => { if (viewMode) { _setShowCampaignForm(false); _setEditingCampaign(null); _setShowKdForm(false); _setEditingKd(null); _setShowEmployeeManager(false); _setShowEmployeeForm(false); _setEditingEmployee(null); _setShowPostForm(false); _setEditingPost(null); _setShowTargetsForm(false); _setShowDsdForm(false); _setEditingDsd(null); _setShowProjForm(false); _setEditingProj(null); _setShowRelForm(false); _setShowInteractionForm(false); _setShowAssetForm(false); _setEditingAsset(null); _setShowAnalyticsForm(false); _setEditingAnalytics(null); _setShowBudgetForm(false); _setEditingBudget(null); _setShowSpendForm(false); } }, [viewMode]);
   const [spendTargetBudgetId, setSpendTargetBudgetId] = useState(null);
   const [budgetYearFilter, setBudgetYearFilter] = useState(new Date().getFullYear().toString());
 
@@ -1707,6 +1754,7 @@ export default function App() {
   }, [darkMode, loaded]);
 
   function saveAnalytics(form) {
+    if (viewMode) return;
     if (editingAnalytics) {
       setAnalyticsData(ds => ds.map(d => d.id === editingAnalytics.id ? { ...form, id: editingAnalytics.id } : d));
     } else {
@@ -1717,12 +1765,14 @@ export default function App() {
   }
 
   function deleteAnalytics(id) {
+    if (viewMode) return;
     setAnalyticsData(ds => ds.filter(d => d.id !== id));
     setShowAnalyticsForm(false);
     setEditingAnalytics(null);
   }
 
   function saveBudget(form) {
+    if (viewMode) return;
     if (editingBudget) {
       setBudgets(bs => bs.map(b => b.id === editingBudget.id ? { ...form, id: editingBudget.id, spendLog: editingBudget.spendLog || [] } : b));
     } else {
@@ -1733,12 +1783,14 @@ export default function App() {
   }
 
   function deleteBudget(id) {
+    if (viewMode) return;
     setBudgets(bs => bs.filter(b => b.id !== id));
     setShowBudgetForm(false);
     setEditingBudget(null);
   }
 
   function logSpend(budgetId, entry) {
+    if (viewMode) return;
     setBudgets(bs => bs.map(b => b.id === budgetId
       ? { ...b, spendLog: [...(b.spendLog || []), { ...entry, id: Date.now().toString() }] }
       : b
@@ -1748,6 +1800,7 @@ export default function App() {
   }
 
   function deleteSpend(budgetId, spendId) {
+    if (viewMode) return;
     setBudgets(bs => bs.map(b => b.id === budgetId
       ? { ...b, spendLog: (b.spendLog || []).filter(s => s.id !== spendId) }
       : b
@@ -1804,6 +1857,7 @@ export default function App() {
   }
 
   function handleCsvReimport(e) {
+    if (viewMode) return;
     const file = e.target.files[0];
     if (!file) return;
     const reader = new FileReader();
@@ -1842,6 +1896,7 @@ export default function App() {
   }
 
   function applyCsvMerge() {
+    if (viewMode) return;
     if (!csvPreview) return;
     setProducts(prev => {
       const byId = {};
@@ -1859,6 +1914,7 @@ export default function App() {
   }
 
   function saveAsset(form) {
+    if (viewMode) return;
     if (editingAsset) {
       setAssets(as => as.map(a => a.id === editingAsset.id ? { ...form, id: editingAsset.id } : a));
     } else {
@@ -1869,6 +1925,7 @@ export default function App() {
   }
 
   function deleteAsset(id) {
+    if (viewMode) return;
     setAssets(as => as.filter(a => a.id !== id));
     setShowAssetForm(false);
     setEditingAsset(null);
@@ -1887,6 +1944,7 @@ export default function App() {
 
 
   function saveRelationship(supplierName, form) {
+    if (viewMode) return;
     setSupplierRels(rs => ({
       ...rs,
       [supplierName]: { ...(rs[supplierName] || {}), ...form },
@@ -1895,6 +1953,7 @@ export default function App() {
   }
 
   function logInteraction(supplierName, entry) {
+    if (viewMode) return;
     setSupplierRels(rs => {
       const rel = rs[supplierName] || {};
       const log = rel.interactionLog || [];
@@ -1910,6 +1969,7 @@ export default function App() {
   }
 
   function deleteInteraction(supplierName, id) {
+    if (viewMode) return;
     setSupplierRels(rs => {
       const rel = rs[supplierName] || {};
       return {
@@ -1936,6 +1996,7 @@ export default function App() {
   }, [supplierRels]);
 
   function saveProject(form) {
+    if (viewMode) return;
     if (editingProj) {
       setProjects(ps => ps.map(p => p.id === editingProj.id ? { ...form, id: editingProj.id } : p));
     } else {
@@ -1946,6 +2007,7 @@ export default function App() {
   }
 
   function deleteProject(id) {
+    if (viewMode) return;
     setProjects(ps => ps.filter(p => p.id !== id));
     setShowProjForm(false);
     setEditingProj(null);
@@ -1959,6 +2021,7 @@ export default function App() {
 
 
   function saveDsdLink(form) {
+    if (viewMode) return;
     if (editingDsd) {
       setDsdLinks(ls => ls.map(l => l.id === editingDsd.id ? { ...form, id: editingDsd.id } : l));
     } else {
@@ -1969,6 +2032,7 @@ export default function App() {
   }
 
   function deleteDsdLink(id) {
+    if (viewMode) return;
     setDsdLinks(ls => ls.filter(l => l.id !== id));
     setShowDsdForm(false);
     setEditingDsd(null);
@@ -2075,6 +2139,7 @@ export default function App() {
 
 
   function savePost(form) {
+    if (viewMode) return;
     if (editingPost) {
       setPosts(ps => ps.map(p => p.id === editingPost.id ? { ...form, id: editingPost.id } : p));
     } else {
@@ -2085,6 +2150,7 @@ export default function App() {
   }
 
   function deletePost(id) {
+    if (viewMode) return;
     setPosts(ps => ps.filter(p => p.id !== id));
     setShowPostForm(false);
     setEditingPost(null);
@@ -2096,6 +2162,7 @@ export default function App() {
 
 
   function saveEmployee(form) {
+    if (viewMode) return;
     if (editingEmployee) {
       setEmployees(es => es.map(e => e.id === editingEmployee.id ? { ...form, id: editingEmployee.id } : e));
     } else {
@@ -2106,6 +2173,7 @@ export default function App() {
   }
 
   function deleteEmployee(id) {
+    if (viewMode) return;
     setEmployees(es => es.filter(e => e.id !== id));
     setShowEmployeeForm(false);
     setEditingEmployee(null);
@@ -2126,6 +2194,7 @@ export default function App() {
 
 
   function saveKeyDate(form) {
+    if (viewMode) return;
     if (editingKd) {
       setKeyDates(ks => ks.map(k => k.id === editingKd.id ? { ...form, id: editingKd.id } : k));
     } else {
@@ -2136,6 +2205,7 @@ export default function App() {
   }
 
   function deleteKeyDate(id) {
+    if (viewMode) return;
     setKeyDates(ks => ks.filter(k => k.id !== id));
   }
 
@@ -2162,6 +2232,7 @@ export default function App() {
 
 
   function saveCampaign(form) {
+    if (viewMode) return;
     if (editingCampaign) {
       setCampaigns(cs => cs.map(c => c.id === editingCampaign.id ? { ...form, id: editingCampaign.id } : c));
     } else {
@@ -2172,6 +2243,7 @@ export default function App() {
   }
 
   function deleteCampaign(id) {
+    if (viewMode) return;
     setCampaigns(cs => cs.filter(c => c.id !== id));
   }
 
@@ -2253,6 +2325,7 @@ export default function App() {
   }
 
   function handleImport(e) {
+    if (viewMode) return;
     const file = e.target.files[0];
     if (!file) return;
     const reader = new FileReader();
@@ -2647,7 +2720,7 @@ export default function App() {
               <PostDetailModal
                 post={detailPost}
                 products={products}
-                onEdit={() => { setEditingPost(detailPost); setDetailPost(null); setShowPostForm(true); }}
+                onEdit={viewMode ? undefined : () => { setEditingPost(detailPost); setDetailPost(null); setShowPostForm(true); }}
                 onClose={() => setDetailPost(null)}
               />
             )}
@@ -2664,7 +2737,7 @@ export default function App() {
             {showTargetsForm && (
               <TargetsForm
                 targets={postTargets}
-                onSave={(t) => { setPostTargets(t); setShowTargetsForm(false); }}
+                onSave={(t) => { if (viewMode) return; setPostTargets(t); setShowTargetsForm(false); }}
                 onCancel={() => setShowTargetsForm(false)}
               />
             )}
@@ -2759,8 +2832,8 @@ export default function App() {
                               <td><span className={"pl-status-pill " + p.status}>{POST_STATUSES.find(s => s.id === p.status).label}</span></td>
                               <td>
                                 <div className="pl-sheet-actions" style={{ display: viewMode ? "none" : "flex" }}>
-                                  <span onClick={() => { setEditingPost(p); setShowPostForm(true); }}>Edit</span>
-                                  <span onClick={() => deletePost(p.id)}>Delete</span>
+                                  <span style={{ display: viewMode ? "none" : undefined }} onClick={() => { setEditingPost(p); setShowPostForm(true); }}>Edit</span>
+                                  <span style={{ display: viewMode ? "none" : undefined }} onClick={() => deletePost(p.id)}>Delete</span>
                                 </div>
                               </td>
                             </tr>
@@ -2805,8 +2878,8 @@ export default function App() {
                           </div>
                         </div>
                         <div className="pl-sheet-actions" style={{ display: viewMode ? "none" : "flex" }}>
-                          <span onClick={() => { setEditingDsd(l); setShowDsdForm(true); }}>Edit</span>
-                          <span onClick={() => deleteDsdLink(l.id)}>Delete</span>
+                          <span style={{ display: viewMode ? "none" : undefined }} onClick={() => { setEditingDsd(l); setShowDsdForm(true); }}>Edit</span>
+                          <span style={{ display: viewMode ? "none" : undefined }} onClick={() => deleteDsdLink(l.id)}>Delete</span>
                         </div>
                       </div>
                     ))}
@@ -2874,8 +2947,8 @@ export default function App() {
                               <td style={{ maxWidth: 200, fontSize: 12, color: "var(--ink-soft)" }}>{d.notes}</td>
                               <td>
                                 <div className="pl-sheet-actions" style={{ display: viewMode ? "none" : "flex" }}>
-                                  <span onClick={() => { setEditingAnalytics(d); setShowAnalyticsForm(true); }}>Edit</span>
-                                  <span onClick={() => deleteAnalytics(d.id)}>Delete</span>
+                                  <span style={{ display: viewMode ? "none" : undefined }} onClick={() => { setEditingAnalytics(d); setShowAnalyticsForm(true); }}>Edit</span>
+                                  <span style={{ display: viewMode ? "none" : undefined }} onClick={() => deleteAnalytics(d.id)}>Delete</span>
                                 </div>
                               </td>
                             </tr>
@@ -2909,7 +2982,7 @@ export default function App() {
               <PostDetailModal
                 post={detailPost}
                 products={products}
-                onEdit={() => { setEditingPost(detailPost); setDetailPost(null); setShowPostForm(true); }}
+                onEdit={viewMode ? undefined : () => { setEditingPost(detailPost); setDetailPost(null); setShowPostForm(true); }}
                 onClose={() => setDetailPost(null)}
               />
             )}
@@ -2938,7 +3011,7 @@ export default function App() {
             {showTargetsForm && (
               <TargetsForm
                 targets={postTargets}
-                onSave={(t) => { setPostTargets(t); setShowTargetsForm(false); }}
+                onSave={(t) => { if (viewMode) return; setPostTargets(t); setShowTargetsForm(false); }}
                 onCancel={() => setShowTargetsForm(false)}
               />
             )}
@@ -3043,7 +3116,7 @@ export default function App() {
               <KeyDateDetailModal
                 event={detailKd}
                 isGenerated={!!detailKd.generated}
-                onEdit={() => {
+                onEdit={viewMode ? undefined : () => {
                   if (detailKd.generated) {
                     setDetailKd(null);
                     setShowEmployeeManager(true);
@@ -3161,8 +3234,8 @@ export default function App() {
                           {meta.label}
                         </span>
                         <div className="pl-camp-actions" style={{ display: viewMode ? "none" : "flex" }}>
-                          <span onClick={() => { setEditingCampaign(c); setShowCampaignForm(true); }}>Edit</span>
-                          <span onClick={() => deleteCampaign(c.id)}>Delete</span>
+                          <span style={{ display: viewMode ? "none" : undefined }} onClick={() => { setEditingCampaign(c); setShowCampaignForm(true); }}>Edit</span>
+                          <span style={{ display: viewMode ? "none" : undefined }} onClick={() => deleteCampaign(c.id)}>Delete</span>
                         </div>
                       </div>
                     </div>
@@ -3242,14 +3315,14 @@ export default function App() {
                     {proj.notes && <div className="pl-proj-notes">{proj.notes}</div>}
                     <div className="pl-proj-footer">
                       <div className="pl-camp-actions" style={{ display: viewMode ? "none" : "flex" }}>
-                        <span onClick={() => { setEditingProj(proj); setShowProjForm(true); }}>Edit</span>
-                        <span onClick={() => deleteProject(proj.id)}>Delete</span>
+                        <span style={{ display: viewMode ? "none" : undefined }} onClick={() => { setEditingProj(proj); setShowProjForm(true); }}>Edit</span>
+                        <span style={{ display: viewMode ? "none" : undefined }} onClick={() => deleteProject(proj.id)}>Delete</span>
                       </div>
                       {proj.status !== "complete" && !viewMode && (
                         <span
                           className="pl-link"
                           style={{ fontSize: 12 }}
-                          onClick={() => setProjects(ps => ps.map(p => p.id === proj.id ? { ...p, status: "complete" } : p))}
+                          onClick={() => { if (!viewMode) setProjects(ps => ps.map(p => p.id === proj.id ? { ...p, status: "complete" } : p)); }}
                         >
                           Mark complete
                         </span>
@@ -3335,7 +3408,7 @@ export default function App() {
                             </div>
                             <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                               <span style={{ fontWeight: 700 }}>${Number(s.amount).toLocaleString()}</span>
-                              <span className="pl-link" style={{ fontSize: 11 }} onClick={() => deleteSpend(b.id, s.id)}>Remove</span>
+                              <span className="pl-link" style={{ display: viewMode ? "none" : undefined, fontSize: 11 }} onClick={() => deleteSpend(b.id, s.id)}>Remove</span>
                             </div>
                           </div>
                         ))}
@@ -3344,8 +3417,8 @@ export default function App() {
 
                     <div style={{ display: "flex", justifyContent: "space-between", marginTop: 10 }}>
                       <div className="pl-camp-actions" style={{ display: viewMode ? "none" : "flex" }}>
-                        <span onClick={() => { setEditingBudget(b); setShowBudgetForm(true); }}>Edit</span>
-                        <span onClick={() => deleteBudget(b.id)}>Delete</span>
+                        <span style={{ display: viewMode ? "none" : undefined }} onClick={() => { setEditingBudget(b); setShowBudgetForm(true); }}>Edit</span>
+                        <span style={{ display: viewMode ? "none" : undefined }} onClick={() => deleteBudget(b.id)}>Delete</span>
                       </div>
                       {!viewMode && <span className="pl-link" onClick={() => { setSpendTargetBudgetId(b.id); setShowSpendForm(true); }}>+ Log spend</span>}
                     </div>
@@ -3552,8 +3625,8 @@ export default function App() {
                           )}
                           {a.notes && <div style={{ fontSize: 12, color: "var(--ink-soft)", marginTop: 2 }}>{a.notes}</div>}
                           <div className="pl-camp-actions" style={{ marginTop: 6 }}>
-                            <span onClick={() => { setEditingAsset(a); setShowAssetForm(true); }}>Edit</span>
-                            <span onClick={() => deleteAsset(a.id)}>Delete</span>
+                            <span style={{ display: viewMode ? "none" : undefined }} onClick={() => { setEditingAsset(a); setShowAssetForm(true); }}>Edit</span>
+                            <span style={{ display: viewMode ? "none" : undefined }} onClick={() => deleteAsset(a.id)}>Delete</span>
                           </div>
                         </div>
                       );
@@ -3742,7 +3815,7 @@ export default function App() {
                           <div className="pl-log-meta">
                             <span className="pl-log-type">{entry.type}</span>
                             <span className="pl-log-date">{formatDate(entry.date)}</span>
-                            <span className="pl-link" style={{ fontSize: 11, marginLeft: "auto" }} onClick={() => deleteInteraction(selectedSupplier, entry.id)}>Remove</span>
+                            <span className="pl-link" style={{ display: viewMode ? "none" : undefined, fontSize: 11, marginLeft: "auto" }} onClick={() => deleteInteraction(selectedSupplier, entry.id)}>Remove</span>
                           </div>
                           <div className="pl-log-notes">{entry.notes}</div>
                         </div>
