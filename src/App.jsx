@@ -669,6 +669,7 @@ function DSDLinkForm({ initial, suppliers, products, onSave, onCancel, onDelete 
   const [form, setForm] = useState(initial || { title: "", supplier: "", productId: "", startDate: "", endDate: "", notes: "" });
   const supplierProducts = useMemo(() => products.filter(p => p.supplier === form.supplier), [products, form.supplier]);
   const set = (k, v) => setForm(f => ({ ...f, [k]: v, ...(k === "supplier" ? { productId: "" } : {}) }));
+  const optSuppliers = (!form.supplier || suppliers.some(x => x.name === form.supplier)) ? suppliers : [...suppliers, { name: form.supplier }];
   return (
     <div className="pl-modal-overlay" onClick={onCancel}>
       <div className="pl-modal" onClick={e => e.stopPropagation()}>
@@ -681,7 +682,7 @@ function DSDLinkForm({ initial, suppliers, products, onSave, onCancel, onDelete 
           <label>Supplier</label>
           <select value={form.supplier} onChange={e => set("supplier", e.target.value)}>
             <option value="">Select a supplier...</option>
-            {suppliers.map(s => <option key={s.name} value={s.name}>{titleCase(s.name)}</option>)}
+            {optSuppliers.map(s => <option key={s.name} value={s.name}>{titleCase(s.name)}</option>)}
           </select>
         </div>
         <div className="pl-field">
@@ -799,6 +800,7 @@ function AssetForm({ initial, suppliers, products, onSave, onCancel, onDelete })
   const supplierProducts = useMemo(() => products.filter(p => p.supplier === form.supplier), [products, form.supplier]);
   const set = (k, v) => setForm(f => ({ ...f, [k]: v, ...(k === "supplier" ? { productId: "" } : {}) }));
 
+  const optSuppliers = (!form.supplier || suppliers.some(x => x.name === form.supplier)) ? suppliers : [...suppliers, { name: form.supplier }];
   return (
     <div className="pl-modal-overlay" onClick={onCancel}>
       <div className="pl-modal" onClick={e => e.stopPropagation()}>
@@ -823,7 +825,7 @@ function AssetForm({ initial, suppliers, products, onSave, onCancel, onDelete })
           <label>Supplier</label>
           <select value={form.supplier} onChange={e => set("supplier", e.target.value)}>
             <option value="">None</option>
-            {suppliers.map(s => <option key={s.name} value={s.name}>{titleCase(s.name)}</option>)}
+            {optSuppliers.map(s => <option key={s.name} value={s.name}>{titleCase(s.name)}</option>)}
           </select>
         </div>
         <div className="pl-field">
@@ -918,6 +920,7 @@ function BudgetForm({ initial, suppliers, onSave, onCancel, onDelete }) {
     amount: "", notes: "",
   });
   const set = (k, v) => setForm(f => ({ ...f, [k]: v }));
+  const optSuppliers = (!form.supplier || suppliers.some(x => x.name === form.supplier)) ? suppliers : [...suppliers, { name: form.supplier }];
   return (
     <div className="pl-modal-overlay" onClick={onCancel}>
       <div className="pl-modal" onClick={e => e.stopPropagation()}>
@@ -926,7 +929,7 @@ function BudgetForm({ initial, suppliers, onSave, onCancel, onDelete }) {
           <label>Supplier</label>
           <select value={form.supplier} onChange={e => set("supplier", e.target.value)}>
             <option value="">Select a supplier...</option>
-            {suppliers.map(s => <option key={s.name} value={s.name}>{titleCase(s.name)}</option>)}
+            {optSuppliers.map(s => <option key={s.name} value={s.name}>{titleCase(s.name)}</option>)}
           </select>
         </div>
         <div className="pl-field-row">
@@ -1213,6 +1216,7 @@ function PostForm({ initial, suppliers, products, onSave, onCancel, onDelete }) 
     });
   }
 
+  const optSuppliers = (!form.supplier || suppliers.some(x => x.name === form.supplier)) ? suppliers : [...suppliers, { name: form.supplier }];
   return (
     <div className="pl-modal-overlay" onClick={onCancel}>
       <div className="pl-modal" onClick={e => e.stopPropagation()}>
@@ -1257,7 +1261,7 @@ function PostForm({ initial, suppliers, products, onSave, onCancel, onDelete }) 
           <label>Supplier (optional)</label>
           <select value={form.supplier} onChange={e => set("supplier", e.target.value)}>
             <option value="">None</option>
-            {suppliers.map(s => <option key={s.name} value={s.name}>{titleCase(s.name)}</option>)}
+            {optSuppliers.map(s => <option key={s.name} value={s.name}>{titleCase(s.name)}</option>)}
           </select>
         </div>
         <div className="pl-field">
@@ -1444,6 +1448,7 @@ function CampaignForm({ initial, suppliers, products, onSave, onCancel }) {
 
   const set = (k, v) => setForm(f => ({ ...f, [k]: v, ...(k === "supplier" ? { productId: "" } : {}) }));
 
+  const optSuppliers = (!form.supplier || suppliers.some(x => x.name === form.supplier)) ? suppliers : [...suppliers, { name: form.supplier }];
   return (
     <div className="pl-modal-overlay" onClick={onCancel}>
       <div className="pl-modal" onClick={e => e.stopPropagation()}>
@@ -1462,7 +1467,7 @@ function CampaignForm({ initial, suppliers, products, onSave, onCancel }) {
           <label>Supplier</label>
           <select value={form.supplier} onChange={e => set("supplier", e.target.value)}>
             <option value="">Select a supplier...</option>
-            {suppliers.map(s => <option key={s.name} value={s.name}>{titleCase(s.name)}</option>)}
+            {optSuppliers.map(s => <option key={s.name} value={s.name}>{titleCase(s.name)}</option>)}
           </select>
         </div>
         <div className="pl-field">
@@ -1513,6 +1518,7 @@ export default function App() {
   const EDIT_PIN = "1437";
   const [portfolioView, setPortfolioView] = useState("suppliers"); // suppliers | products
   const [selectedSupplier, setSelectedSupplier] = useState(null);
+  const [showInactive, setShowInactive] = useState(false);
   const [search, setSearch] = useState("");
   const [products, setProducts] = useState(PRODUCTS_RAW);
   const [campaigns, setCampaigns] = useState([]);
@@ -2255,7 +2261,7 @@ export default function App() {
   }, [campaigns, campaignFilter]);
 
 
-  const suppliers = useMemo(() => {
+  const allSuppliers = useMemo(() => {
     const map = {};
     products.forEach(p => {
       if (!p.supplier) return;
@@ -2263,14 +2269,32 @@ export default function App() {
       map[p.supplier].count += 1;
       if (p.seasonality === "Seasonal") map[p.supplier].seasonal += 1;
     });
-    return Object.values(map).sort((a, b) => a.name.localeCompare(b.name));
-  }, [products]);
+    return Object.values(map)
+      .map(s => ({ ...s, inactive: !!(supplierRels[s.name] && supplierRels[s.name].inactive) }))
+      .sort((a, b) => a.name.localeCompare(b.name));
+  }, [products, supplierRels]);
+
+  // Active suppliers drive dropdowns, counts and the main grid; inactive ones live in a folder at the bottom.
+  const suppliers = useMemo(() => allSuppliers.filter(s => !s.inactive), [allSuppliers]);
 
   const filteredSuppliers = useMemo(() => {
     if (!search) return suppliers;
     const q = search.toLowerCase();
     return suppliers.filter(s => s.name.toLowerCase().includes(q));
   }, [suppliers, search]);
+
+  const filteredInactiveSuppliers = useMemo(() => {
+    const list = allSuppliers.filter(s => s.inactive);
+    if (!search) return list;
+    const q = search.toLowerCase();
+    return list.filter(s => s.name.toLowerCase().includes(q));
+  }, [allSuppliers, search]);
+
+  function toggleSupplierInactive(name, makeInactive) {
+    if (viewMode) return;
+    setSupplierRels(rs => ({ ...rs, [name]: { ...(rs[name] || {}), inactive: makeInactive } }));
+    showToast(makeInactive ? "Moved to Inactive Suppliers" : "Supplier reactivated");
+  }
 
   const filteredProducts = useMemo(() => {
     let list = products;
@@ -3193,7 +3217,7 @@ export default function App() {
                   onChange={e => setTimelineSupplier(e.target.value)}
                 >
                   <option value="all">All suppliers</option>
-                  {suppliers.map(s => <option key={s.name} value={s.name}>{titleCase(s.name)}</option>)}
+                  {allSuppliers.map(s => <option key={s.name} value={s.name}>{titleCase(s.name)}</option>)}
                 </select>
                 <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                   <span className="pl-link" onClick={() => setTimelineYear(y => y - 1)}><IconBack /></span>
@@ -3509,31 +3533,59 @@ export default function App() {
             )}
 
             {portfolioView === "suppliers" && (
-              filteredSuppliers.length === 0 ? (
-                <div className="pl-card pl-empty">
-                  <div className="pl-empty-icon"><IconBuilding /></div>
-                  <h3>No suppliers found</h3>
-                  <p>Try a different search term.</p>
-                </div>
-              ) : (
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(230px, 1fr))", gap: 12 }}>
-                  {filteredSuppliers.map(s => (
-                    <div
-                      key={s.name}
-                      className="pl-supplier-card"
-                      onClick={() => { setSelectedSupplier(s.name); setPortfolioView("products"); setSearch(""); }}
-                    >
-                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
-                        <div>
-                          <p className="pl-supplier-name">{titleCase(s.name)}</p>
-                          <p className="pl-supplier-meta">{s.count} product{s.count !== 1 ? "s" : ""}{s.seasonal ? ` · ${s.seasonal} seasonal` : ""}</p>
+              <>
+                {filteredSuppliers.length === 0 ? (
+                  <div className="pl-card pl-empty">
+                    <div className="pl-empty-icon"><IconBuilding /></div>
+                    <h3>No suppliers found</h3>
+                    <p>Try a different search term.</p>
+                  </div>
+                ) : (
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(230px, 1fr))", gap: 12 }}>
+                    {filteredSuppliers.map(s => (
+                      <div
+                        key={s.name}
+                        className="pl-supplier-card"
+                        onClick={() => { setSelectedSupplier(s.name); setPortfolioView("products"); setSearch(""); }}
+                      >
+                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
+                          <div>
+                            <p className="pl-supplier-name">{titleCase(s.name)}</p>
+                            <p className="pl-supplier-meta">{s.count} product{s.count !== 1 ? "s" : ""}{s.seasonal ? ` · ${s.seasonal} seasonal` : ""}</p>
+                          </div>
+                          <span className="pl-count-badge">{s.count}</span>
                         </div>
-                        <span className="pl-count-badge">{s.count}</span>
                       </div>
+                    ))}
+                  </div>
+                )}
+
+                {filteredInactiveSuppliers.length > 0 && (
+                  <div style={{ marginTop: 28 }}>
+                    <div
+                      onClick={() => setShowInactive(v => !v)}
+                      style={{ display: "flex", alignItems: "center", gap: 8, cursor: "pointer", padding: "10px 4px", borderTop: "1px solid var(--line)", fontWeight: 700, fontSize: 14, color: "var(--ink-soft)" }}
+                    >
+                      <span>{(showInactive || search) ? "▾" : "▸"}</span>
+                      <span>📁 Inactive Suppliers ({filteredInactiveSuppliers.length})</span>
                     </div>
-                  ))}
-                </div>
-              )
+                    {(showInactive || search) && (
+                      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(230px, 1fr))", gap: 12, marginTop: 8, opacity: 0.65 }}>
+                        {filteredInactiveSuppliers.map(s => (
+                          <div
+                            key={s.name}
+                            className="pl-supplier-card"
+                            onClick={() => { setSelectedSupplier(s.name); setPortfolioView("products"); setSearch(""); }}
+                          >
+                            <p className="pl-supplier-name">{titleCase(s.name)}</p>
+                            <p className="pl-supplier-meta">Inactive · {s.count} product{s.count !== 1 ? "s" : ""}</p>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </>
             )}
 
             {portfolioView === "products" && (
@@ -3586,7 +3638,7 @@ export default function App() {
                     style={{ minWidth: 180 }}
                   >
                     <option value="all">All suppliers</option>
-                    {suppliers.map(s => <option key={s.name} value={s.name}>{titleCase(s.name)}</option>)}
+                    {allSuppliers.map(s => <option key={s.name} value={s.name}>{titleCase(s.name)}</option>)}
                   </select>
                 </div>
                 <div className="pl-filter-row">
@@ -3752,6 +3804,10 @@ export default function App() {
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
                     <h3 style={{ fontSize: 14, fontWeight: 700, margin: 0 }}>Supplier relationship</h3>
                     <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
+                      {rel.inactive && <span className="pl-rel-health" style={{ background: "var(--line)", color: "var(--ink-soft)" }}>Inactive</span>}
+                      <span className="pl-link" style={{ display: viewMode ? "none" : "inline" }} onClick={() => toggleSupplierInactive(selectedSupplier, !rel.inactive)}>
+                        {rel.inactive ? "Reactivate supplier" : "Mark inactive"}
+                      </span>
                       {rel.health && <span className={"pl-rel-health " + h.cls}>{h.label}</span>}
                       <span className="pl-link" style={{ display: viewMode ? "none" : "inline" }} onClick={() => setShowRelForm(true)}>
                         {rel.contactName ? "Edit details" : "Add details"}
