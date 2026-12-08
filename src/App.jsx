@@ -3514,18 +3514,18 @@ export default function App() {
 
             {portfolioView !== "library" && (
               <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16 }}>
-                <div style={{ position: "relative", flex: 1, maxWidth: 320 }}>
+                <div style={{ position: "relative", flex: "1 1 200px", minWidth: 0, maxWidth: 320 }}>
                   <span style={{ position: "absolute", left: 11, top: 10, color: "var(--ink-soft)" }}><IconSearch /></span>
                   <input
                     className="pl-input"
-                    style={{ width: "100%", paddingLeft: 32 }}
+                    style={{ width: "100%", boxSizing: "border-box", paddingLeft: 32 }}
                     placeholder={portfolioView === "suppliers" ? "Search suppliers..." : "Search products..."}
                     value={search}
                     onChange={e => setSearch(e.target.value)}
                   />
                 </div>
                 {selectedSupplier && (
-                  <span className="pl-link" style={{ display: "flex", alignItems: "center", gap: 4 }} onClick={() => setSelectedSupplier(null)}>
+                  <span className="pl-link" style={{ display: "flex", alignItems: "center", gap: 4, flexShrink: 0, whiteSpace: "nowrap" }} onClick={() => setSelectedSupplier(null)}>
                     <IconBack /> Clear supplier filter
                   </span>
                 )}
